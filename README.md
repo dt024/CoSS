@@ -4,11 +4,7 @@ This is the code for the paper **Coupled, Not Combined: Submodular Coupling of H
 Training-Free Alignment** (AAMAS 2027 Findings), by Tuan Nguyen, The-Anh Ta and Long Tran-Thanh.
 To cite it, see [Cite](#cite).
 
-You have several AI answers to one question. CoSS gives each a score from 0 to 1 and picks the best.
-It looks for each helpful step **close to** the safety advice that goes with it. If you tell it which
-requirements repeat each other, saying the same thing twice earns very little extra.
-
-**New to the idea?** [docs/guide.md](docs/guide.md) explains everything from zero with one small example.
+**New to the idea?** [docs/guide.md](docs/guide.md) explains everything from zero.
 
 ## Install
 
@@ -91,23 +87,11 @@ These need no model and no GPU. Each script prints its numbers next to the paper
 | Repetition test | `python experiments/repeated_steps.py` |
 | Table 3 | `python experiments/importance_order_changes.py` |
 
-In the repetition test, the weighted pair sum prefers the complete answer in 42.9% of comparisons and CoSS
-in 100%. The importance orders there are random. When originals come before their paraphrases, both get 100%.
 
 **The solver is different.** One step of the score, `c` in [coss/score.py](coss/score.py), is a search for
 the lowest value. The paper does it with the Fujishige-Wolfe method. This code uses SciPy's solver, which
-makes the code much shorter. Both give the same scores. The computing
-times in the paper were measured with the original code.
+makes the code much shorter. 
 
-## Tests
-
-```bash
-pip install -e ".[test]"
-pytest                 # a few seconds
-pytest -m paper        # rebuilds the paper's tables, one to two minutes
-```
-
-The tests compare this code with scores saved from the original research code.
 
 ## Cite
 
@@ -124,4 +108,4 @@ If you use this code, please cite the paper:
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT.
