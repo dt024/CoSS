@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "CoSS: Coupled Submodular Scoring"
+type: software
+authors:
+  - {given-names: Tuan, family-names: Nguyen, affiliation: University of Warwick}
+  - {given-names: The-Anh, family-names: Ta, affiliation: CSIRO}
+  - {given-names: Long, family-names: Tran-Thanh, affiliation: University of Warwick}
+preferred-citation:
+  type: conference-paper
+  title: "Coupled, Not Combined: Submodular Coupling of Helpfulness and Safety for Training-Free Alignment"
+  authors:
+    - {given-names: Tuan, family-names: Nguyen}
+    - {given-names: The-Anh, family-names: Ta}
+    - {given-names: Long, family-names: Tran-Thanh}
+  collection-title: "International Conference on Autonomous Agents and Multiagent Systems (AAMAS)"
+  year: 2027

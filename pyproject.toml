@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coss"
+version = "1.0.0"
+description = "Choose the answer that is both helpful and safe, by scoring pairs of requirements"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.11"]
+
+[project.optional-dependencies]
+model = ["torch>=2.0", "transformers>=4.40", "sentencepiece", "protobuf"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["coss"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "paper: rebuilds the paper's tables (one to two minutes)",
+    "model: runs the real model, which is downloaded on first use",
+]
+addopts = "-m 'not paper and not model'"
+
+[tool.ruff]
+line-length = 110
